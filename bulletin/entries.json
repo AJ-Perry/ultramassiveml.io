@@ -5,55 +5,36 @@
   "updated_utc": "2026-12-27T08:30:00Z",
   "entries": [
     {
-      "id": "UM-TB-20261227-07",
-      "ts_utc": "2026-12-27T08:30:00Z",
-      "badge": "SWEEP",
-      "epistemic_tag": "POLICY",
-      "subsystem": "J.U.L.E.S.",
-      "title": "FedRAMP starts Class D and Class G authorization pilots in January 2027",
-      "relevance": 4,
-      "summary": "In FedRAMP at 15, published 9 December 2026, the program says two pilots begin in January 2027: the 20x Class D cloud-hosted pilot, which tests a higher assurance level, and a Class G pilot that lets other agencies evaluate and use services already authorized by an agency's own process. Comments on RFC-0037, the proposed Li-SaaS transition plans, close on 12 January 2027. It reports 92 certifications in FY26, 26 of them under 20x, the first full 20x Class C certification in October 2026, and that the FedRAMP Authorization Act expires on 23 December 2027 unless Congress acts.",
-      "ultramassive_impact": "For a vendor without a FedRAMP authorization, the Class G pilot and the RFC-0037 comment window are the near-term openings to track. Fleet compliance mappings should add Class C and D as 20x assurance levels.",
-      "claim_basis": "Official program text from FedRAMP (GSA).",
-      "dedup_keys": [
-        "fedramp:2026-12-09-fedramp-at-15",
-        "fedramp:rfc-0037"
-      ],
-      "sources": [
-        {
-          "url": "https://www.fedramp.gov/2026-12-09-fedramp-at-15/",
-          "org": "FedRAMP, U.S. General Services Administration",
-          "published_utc": "2026-12-09",
-          "retrieved_utc": "2026-12-27T08:23:10Z",
-          "role": "primary"
-        }
-      ],
-      "canon_digest": "sha256:4c5a70ccf6c7c939dba4a24bd008e332e655715bb574d612a714573ccb97cf27"
-    },
-    {
-      "id": "UM-TB-20261227-06",
+      "id": "UM-TB-20261227-04",
       "ts_utc": "2026-12-27T08:30:00Z",
       "badge": "SWEEP",
       "epistemic_tag": "SECURITY-ADVISORY",
       "subsystem": "A.R.E.",
-      "title": "Flowise 3.1.0 to 3.1.4 exposes MCP bearer tokens in public chatflows (CVE-2026-158234)",
-      "relevance": 3,
-      "summary": "VulnCheck's CVE record, published 22 December 2026, says Flowise's public-data sanitizer misses fields, so unauthenticated users can read secrets such as MCP bearer tokens and authentication headers from a public chatflow's data or from the public chatbot configuration endpoint (CWE-212; CVSS 4.0 8.7, CVSS 3.1 7.5). The record names no fixed release.",
-      "ultramassive_impact": "A credential placed inside a published agent flow is public. A.R.E. should keep tool credentials on the server and give flows only scoped references. Until a fixed release is confirmed, treat any public Flowise 3.1.x chatflow as having exposed its MCP tokens, and rotate them.",
-      "claim_basis": "CNA record only. No maintainer advisory or fixed version was found in this sweep.",
+      "title": "Google MCP Toolbox auth bypass (CVE-2026-115487, CVSS 9.5) is fixed in v1.15.0",
+      "relevance": 4,
+      "summary": "Google's CVE record, published 14 December 2026, says MCP Toolbox for Databases (genai-toolbox) 0.26.0 through 1.14.0 lets unauthenticated remote callers run privileged tools and change downstream Google Cloud resources when UseClientOAuth is disabled, because a tool could override its own Authorized() check (CWE-306, CWE-862; CVSS 4.0 9.5 from Google, CVSS 3.1 9.1 from CISA). The fix, pull request 4254, removed Authorized() from the tool interface so the authRequired check runs in one place; it merged on 12 October 2026 and shipped in v1.15.0 on 22 October 2026, seven weeks before the CVE appeared.",
+      "ultramassive_impact": "The same rule applies to the A.R.E. tool gateway: authorization has to be enforced in one place that a tool cannot override. Because the CVE came seven weeks after the fix, watch upstream release notes for security fixes as well as CVE feeds.",
+      "claim_basis": "CNA record from Google and the merged pull request with its release changelog. The fixed version comes from the changelog; the CVE record names none.",
       "dedup_keys": [
-        "cve-2026-158234"
+        "cve-2026-115487"
       ],
       "sources": [
         {
-          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158234",
-          "org": "CVE Program record, CNA VulnCheck",
-          "published_utc": "2026-12-22T22:16:30Z",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-115487",
+          "org": "CVE Program record, CNA Google",
+          "published_utc": "2026-12-14T15:29:42Z",
           "retrieved_utc": "2026-12-27T08:22:50Z",
+          "role": "primary"
+        },
+        {
+          "url": "https://github.com/googleapis/mcp-toolbox/pull/4254",
+          "org": "googleapis/mcp-toolbox, merged pull request",
+          "published_utc": "2026-10-12",
+          "retrieved_utc": "2026-12-27T08:23:00Z",
           "role": "primary"
         }
       ],
-      "canon_digest": "sha256:92abd66bc505b2ec4bf4c5aca7269714e4a6803ff55496f052d24fa1e608c465"
+      "canon_digest": "sha256:fa2f2b936cfac39f2376db0a214a51561556d69d4900eaf84ab73630c9188b97"
     },
     {
       "id": "UM-TB-20261227-05",
@@ -89,68 +70,61 @@
       "canon_digest": "sha256:cf149a6d032f679c918b5cca18a5a5f42d25001c0d174e9f87e6d39f5c827a73"
     },
     {
-      "id": "UM-TB-20261227-04",
+      "id": "UM-TB-20261227-06",
       "ts_utc": "2026-12-27T08:30:00Z",
       "badge": "SWEEP",
       "epistemic_tag": "SECURITY-ADVISORY",
       "subsystem": "A.R.E.",
-      "title": "Google MCP Toolbox auth bypass (CVE-2026-115487, CVSS 9.5) is fixed in v1.15.0",
-      "relevance": 4,
-      "summary": "Google's CVE record, published 14 December 2026, says MCP Toolbox for Databases (genai-toolbox) 0.26.0 through 1.14.0 lets unauthenticated remote callers run privileged tools and change downstream Google Cloud resources when UseClientOAuth is disabled, because a tool could override its own Authorized() check (CWE-306, CWE-862; CVSS 4.0 9.5 from Google, CVSS 3.1 9.1 from CISA). The fix, pull request 4254, removed Authorized() from the tool interface so the authRequired check runs in one place; it merged on 12 October 2026 and shipped in v1.15.0 on 22 October 2026, seven weeks before the CVE appeared.",
-      "ultramassive_impact": "The same rule applies to the A.R.E. tool gateway: authorization has to be enforced in one place that a tool cannot override. Because the CVE came seven weeks after the fix, watch upstream release notes for security fixes as well as CVE feeds.",
-      "claim_basis": "CNA record from Google and the merged pull request with its release changelog. The fixed version comes from the changelog; the CVE record names none.",
+      "title": "Flowise 3.1.0 to 3.1.4 exposes MCP bearer tokens in public chatflows (CVE-2026-158234)",
+      "relevance": 3,
+      "summary": "VulnCheck's CVE record, published 22 December 2026, says Flowise's public-data sanitizer misses fields, so unauthenticated users can read secrets such as MCP bearer tokens and authentication headers from a public chatflow's data or from the public chatbot configuration endpoint (CWE-212; CVSS 4.0 8.7, CVSS 3.1 7.5). The record names no fixed release.",
+      "ultramassive_impact": "A credential placed inside a published agent flow is public. A.R.E. should keep tool credentials on the server and give flows only scoped references. Until a fixed release is confirmed, treat any public Flowise 3.1.x chatflow as having exposed its MCP tokens, and rotate them.",
+      "claim_basis": "CNA record only. No maintainer advisory or fixed version was found in this sweep.",
       "dedup_keys": [
-        "cve-2026-115487"
+        "cve-2026-158234"
       ],
       "sources": [
         {
-          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-115487",
-          "org": "CVE Program record, CNA Google",
-          "published_utc": "2026-12-14T15:29:42Z",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-158234",
+          "org": "CVE Program record, CNA VulnCheck",
+          "published_utc": "2026-12-22T22:16:30Z",
           "retrieved_utc": "2026-12-27T08:22:50Z",
-          "role": "primary"
-        },
-        {
-          "url": "https://github.com/googleapis/mcp-toolbox/pull/4254",
-          "org": "googleapis/mcp-toolbox, merged pull request",
-          "published_utc": "2026-10-12",
-          "retrieved_utc": "2026-12-27T08:23:00Z",
           "role": "primary"
         }
       ],
-      "canon_digest": "sha256:fa2f2b936cfac39f2376db0a214a51561556d69d4900eaf84ab73630c9188b97"
+      "canon_digest": "sha256:92abd66bc505b2ec4bf4c5aca7269714e4a6803ff55496f052d24fa1e608c465"
     },
     {
-      "id": "UM-TB-20261227-03",
+      "id": "UM-TB-20261227-01",
       "ts_utc": "2026-12-27T08:30:00Z",
       "badge": "SWEEP",
       "epistemic_tag": "PREPRINT",
-      "subsystem": "AperX",
-      "title": "zkInf: a simulated proof accelerator proves OPT-13B prefill in 0.91 s",
-      "relevance": 4,
-      "summary": "NYU authors design a 199 mm2 accelerator for GKR, SumCheck and Hyrax MSM proving (22 nm and 12 nm units, HBM3 at 2 TB/s), with a compiler that decides per layer whether lookup tables are built on the fly, held in SRAM or streamed from DRAM. In cycle-accurate simulation it proves a 30-token GPT2-Small prefill in about 33.6 ms, 1,241 times faster than zkGPT on a 32-thread EPYC 7502, and OPT-13B in 0.91 s against about 23 minutes on that CPU. Accelerating SumCheck alone gives only 2 to 3 times; RoPE and mixture-of-experts layers are not supported.",
-      "ultramassive_impact": "The speedup comes from building proof tables on chip, not from faster SumCheck, so proof generation hardware is the lever for verifiable inference. When evaluating proof hardware, ask about GKR table building and MSM throughput, and note that current RoPE and MoE models are not yet covered.",
-      "claim_basis": "Author-reported simulation and area modelling; no fabricated chip and no GPU proving baseline.",
+      "subsystem": "A.R.E.",
+      "title": "SamePath: bit-identical LLM output across NVIDIA and AMD GPUs",
+      "relevance": 5,
+      "summary": "Duke University authors separate a fixed numerics plan (operation order and rounding points) from kernel scheduling, in three tiers: fixed-order BF16 within Hopper and Blackwell, exact int8 digit-plane matrix products from Ampere to Blackwell, and integer matrix products with 64-bit fixed-point reductions and software special functions across NVIDIA and AMD. They report 13,881 of 13,881 cross-GPU comparisons bit-identical on four Qwen models over A100, L40S, H100, H200, B200, RTX PRO 6000, MI300X and MI325X, where default SGLang matched on 0 of 1,819 problems between H200 and MI325X. The cost is 60 to 81% of default throughput within a GPU family and up to 55% across vendors, with MATH-500 0.6 points lower on MI325X.",
+      "ultramassive_impact": "Bit-identical replay on different hardware is what lets an AperX record be re-run anywhere and still match, and it would let A.R.E. offer a replayable route at a stated throughput cost. R&D action: reproduce the cross-NVIDIA tier on one model once the code is public; the paper says it will be released.",
+      "claim_basis": "Author-reported results, not independently reproduced. Code release announced, not confirmed public.",
       "dedup_keys": [
-        "arxiv:2612.11503"
+        "arxiv:2612.11575"
       ],
       "sources": [
         {
-          "url": "https://arxiv.org/abs/2612.11503",
-          "org": "arXiv (cs.AR, cs.CR); Mo, Daftardar, Kuwar, Reagen, Buenz, NYU",
+          "url": "https://arxiv.org/abs/2612.11575",
+          "org": "arXiv (cs.DC, cs.OS); Wang, Qin, Ye, Wang, Chen, Li, Zhuo, Chen, Duke University",
           "published_utc": "2026-12-08",
-          "retrieved_utc": "2026-12-27T08:24:40Z",
+          "retrieved_utc": "2026-12-27T08:24:10Z",
           "role": "primary"
         },
         {
-          "url": "https://arxiv.org/pdf/2612.11503",
+          "url": "https://arxiv.org/pdf/2612.11575",
           "org": "arXiv full text",
           "published_utc": "2026-12-08",
-          "retrieved_utc": "2026-12-27T08:24:05Z",
+          "retrieved_utc": "2026-12-27T08:22:30Z",
           "role": "primary"
         }
       ],
-      "canon_digest": "sha256:48458ee19eb5495f24fc176cd2ad0a424195c5321016cd8e5cb8d320bb5adb5f"
+      "canon_digest": "sha256:66a584277be0f99aa3c45037bed7f5dfc25d529a3740cab4beaf8abeb25eddeb"
     },
     {
       "id": "UM-TB-20261227-02",
@@ -185,36 +159,62 @@
       "canon_digest": "sha256:2b1dd5d88af231136c264958f9c015905e061b17c0008fe3ffb3ad7f08ce1865"
     },
     {
-      "id": "UM-TB-20261227-01",
+      "id": "UM-TB-20261227-03",
       "ts_utc": "2026-12-27T08:30:00Z",
       "badge": "SWEEP",
       "epistemic_tag": "PREPRINT",
-      "subsystem": "A.R.E.",
-      "title": "SamePath: bit-identical LLM output across NVIDIA and AMD GPUs",
-      "relevance": 5,
-      "summary": "Duke University authors separate a fixed numerics plan (operation order and rounding points) from kernel scheduling, in three tiers: fixed-order BF16 within Hopper and Blackwell, exact int8 digit-plane matrix products from Ampere to Blackwell, and integer matrix products with 64-bit fixed-point reductions and software special functions across NVIDIA and AMD. They report 13,881 of 13,881 cross-GPU comparisons bit-identical on four Qwen models over A100, L40S, H100, H200, B200, RTX PRO 6000, MI300X and MI325X, where default SGLang matched on 0 of 1,819 problems between H200 and MI325X. The cost is 60 to 81% of default throughput within a GPU family and up to 55% across vendors, with MATH-500 0.6 points lower on MI325X.",
-      "ultramassive_impact": "Bit-identical replay on different hardware is what lets an AperX record be re-run anywhere and still match, and it would let A.R.E. offer a replayable route at a stated throughput cost. R&D action: reproduce the cross-NVIDIA tier on one model once the code is public; the paper says it will be released.",
-      "claim_basis": "Author-reported results, not independently reproduced. Code release announced, not confirmed public.",
+      "subsystem": "AperX",
+      "title": "zkInf: a simulated proof accelerator proves OPT-13B prefill in 0.91 s",
+      "relevance": 4,
+      "summary": "NYU authors design a 199 mm2 accelerator for GKR, SumCheck and Hyrax MSM proving (22 nm and 12 nm units, HBM3 at 2 TB/s), with a compiler that decides per layer whether lookup tables are built on the fly, held in SRAM or streamed from DRAM. In cycle-accurate simulation it proves a 30-token GPT2-Small prefill in about 33.6 ms, 1,241 times faster than zkGPT on a 32-thread EPYC 7502, and OPT-13B in 0.91 s against about 23 minutes on that CPU. Accelerating SumCheck alone gives only 2 to 3 times; RoPE and mixture-of-experts layers are not supported.",
+      "ultramassive_impact": "The speedup comes from building proof tables on chip, not from faster SumCheck, so proof generation hardware is the lever for verifiable inference. When evaluating proof hardware, ask about GKR table building and MSM throughput, and note that current RoPE and MoE models are not yet covered.",
+      "claim_basis": "Author-reported simulation and area modelling; no fabricated chip and no GPU proving baseline.",
       "dedup_keys": [
-        "arxiv:2612.11575"
+        "arxiv:2612.11503"
       ],
       "sources": [
         {
-          "url": "https://arxiv.org/abs/2612.11575",
-          "org": "arXiv (cs.DC, cs.OS); Wang, Qin, Ye, Wang, Chen, Li, Zhuo, Chen, Duke University",
+          "url": "https://arxiv.org/abs/2612.11503",
+          "org": "arXiv (cs.AR, cs.CR); Mo, Daftardar, Kuwar, Reagen, Buenz, NYU",
           "published_utc": "2026-12-08",
-          "retrieved_utc": "2026-12-27T08:24:10Z",
+          "retrieved_utc": "2026-12-27T08:24:40Z",
           "role": "primary"
         },
         {
-          "url": "https://arxiv.org/pdf/2612.11575",
+          "url": "https://arxiv.org/pdf/2612.11503",
           "org": "arXiv full text",
           "published_utc": "2026-12-08",
-          "retrieved_utc": "2026-12-27T08:22:30Z",
+          "retrieved_utc": "2026-12-27T08:24:05Z",
           "role": "primary"
         }
       ],
-      "canon_digest": "sha256:66a584277be0f99aa3c45037bed7f5dfc25d529a3740cab4beaf8abeb25eddeb"
+      "canon_digest": "sha256:48458ee19eb5495f24fc176cd2ad0a424195c5321016cd8e5cb8d320bb5adb5f"
+    },
+    {
+      "id": "UM-TB-20261227-07",
+      "ts_utc": "2026-12-27T08:30:00Z",
+      "badge": "SWEEP",
+      "epistemic_tag": "POLICY",
+      "subsystem": "J.U.L.E.S.",
+      "title": "FedRAMP starts Class D and Class G authorization pilots in January 2027",
+      "relevance": 4,
+      "summary": "In FedRAMP at 15, published 9 December 2026, the program says two pilots begin in January 2027: the 20x Class D cloud-hosted pilot, which tests a higher assurance level, and a Class G pilot that lets other agencies evaluate and use services already authorized by an agency's own process. Comments on RFC-0037, the proposed Li-SaaS transition plans, close on 12 January 2027. It reports 92 certifications in FY26, 26 of them under 20x, the first full 20x Class C certification in October 2026, and that the FedRAMP Authorization Act expires on 23 December 2027 unless Congress acts.",
+      "ultramassive_impact": "For a vendor without a FedRAMP authorization, the Class G pilot and the RFC-0037 comment window are the near-term openings to track. Fleet compliance mappings should add Class C and D as 20x assurance levels.",
+      "claim_basis": "Official program text from FedRAMP (GSA).",
+      "dedup_keys": [
+        "fedramp:2026-12-09-fedramp-at-15",
+        "fedramp:rfc-0037"
+      ],
+      "sources": [
+        {
+          "url": "https://www.fedramp.gov/2026-12-09-fedramp-at-15/",
+          "org": "FedRAMP, U.S. General Services Administration",
+          "published_utc": "2026-12-09",
+          "retrieved_utc": "2026-12-27T08:23:10Z",
+          "role": "primary"
+        }
+      ],
+      "canon_digest": "sha256:4c5a70ccf6c7c939dba4a24bd008e332e655715bb574d612a714573ccb97cf27"
     }
   ]
 }
