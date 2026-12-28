@@ -5,7 +5,63 @@
   <link>https://ultramassiveml.io/bulletin/</link>
   <description>UltraMassive Technical Bulletin: primary-source research and advisories on LLM control planes, AI agents, verifiable compute and AI governance.</description>
   <language>en</language>
-  <lastBuildDate>Sun, 27 Dec 2026 08:30:00 +0000</lastBuildDate>
+  <lastBuildDate>Sun, 27 Dec 2026 17:37:00 +0000</lastBuildDate>
+  <item>
+   <title>[SECURITY-ADVISORY] opencode-plugin MCP host mode has no authentication (CVE-2026-160567), CVSS 9.3</title>
+   <link>https://ultramassiveml.io/bulletin/#UM-TB-20261227-12</link>
+   <guid isPermaLink="false">UM-TB-20261227-12</guid>
+   <pubDate>Sun, 27 Dec 2026 17:37:00 +0000</pubDate>
+   <category>A.R.E.</category>
+   <description>In @opencoop/opencode-plugin before 1.15.0, host mode exposes the /mcp, /sse and /messages endpoints with no authentication, so anyone who can reach the 0.0.0.0 listener or a public tunnel can call MCP tools, read and overwrite workspace files through read_file and write_file, and use /ui/api to read configuration and generate team invites. Fixed in 1.15.0 (GHSA-8627-5r8q-pp5p). CWE-306.
+
+UltraMassive impact: Second MCP transport auth gap in two weeks (after mcp-atlassian, UM-TB-20261227-09). A.R.E. should authenticate every MCP transport path at the gateway, refuse MCP servers bound to 0.0.0.0 or exposed through tunnels without a gateway in front, and pin this plugin to 1.15.0 or later wherever it runs.
+
+Whose claim: CNA record (VulnCheck): CVSS 4.0 9.3 and CVSS 3.1 9.1, both Critical; vendor advisory, patch commit and v1.15.0 release referenced. No CISA ADP entry and no exploit reported in the record.
+
+Seal: sha256:f9464ba5258b788117e4aa8a36ab86c35819e6eb43b194c8f4d8721930159f07</description>
+  </item>
+  <item>
+   <title>[SECURITY-ADVISORY] Wasmtime Cranelift jump-offset overflow (CVE-2026-147386), CVSS 9.8</title>
+   <link>https://ultramassiveml.io/bulletin/#UM-TB-20261227-08</link>
+   <guid isPermaLink="false">UM-TB-20261227-08</guid>
+   <pubDate>Sun, 27 Dec 2026 15:36:00 +0000</pubDate>
+   <category>Kagenti</category>
+   <description>An integer overflow in Wasmtime&#x27;s Cranelift code generator lets jump offsets wrap at the extreme ends of their ranges, which can corrupt memory and may allow code execution or denial of service from guest code. Patched wasmtime releases: 36.0.24+, 48.0.11+, 50.0.4+ and 51.0.1+ (RUSTSEC-2026-0637, GHSA-wpp4-fx5c-2pjv). Published 2026-12-17, before this sweep&#x27;s cursor; no earlier bulletin entry covers it, so it is drafted now as a late catch.
+
+UltraMassive impact: Any Kagenti or A.R.E. edge path that runs untrusted Wasm on Wasmtime should be pinned to a patched release; treat unpatched hosts as unable to contain guest code.
+
+Whose claim: CNA record (Red Hat) gives CVSS 3.1 9.8 Critical while Red Hat&#x27;s own rating is Important; patched versions from the RustSec advisory. No independent exploit seen.
+
+Seal: sha256:18e1a70e9900285f34f85c3bbec653a727dc7eb84b6d4c4b00f561f580d92463</description>
+  </item>
+  <item>
+   <title>[SECURITY-ADVISORY] mcp-atlassian SSE auth bypass (CVE-2026-152979), CVSS 10.0</title>
+   <link>https://ultramassiveml.io/bulletin/#UM-TB-20261227-09</link>
+   <guid isPermaLink="false">UM-TB-20261227-09</guid>
+   <pubDate>Sun, 27 Dec 2026 15:36:00 +0000</pubDate>
+   <category>A.R.E.</category>
+   <description>In mcp-atlassian 0.22.0 before 0.23.1, the user-token middleware does not cover the /sse and /messages paths under SSE transport, so unauthenticated callers can run tools; with global credential fallback on, they can read, create and delete Jira and Confluence content as the operator. Fixed in 0.23.1 (GHSA-5j8j-256g-vvp5). Published 2026-12-15, before this sweep&#x27;s cursor; drafted now as a late catch.
+
+UltraMassive impact: Shows why A.R.E. should enforce authentication at the gateway on every MCP transport path rather than trust each server&#x27;s middleware, and refuse shared operator credentials as a fallback.
+
+Whose claim: CNA record (VulnCheck), CVSS 4.0 and 3.1 both 10.0; CISA ADP entry tags the vendor advisory as exploit. Vendor fix version from the record.
+
+Seal: sha256:7306c2330e233eca9dea780b57c5e9f82bd2053a833bc5c5431d5f73eb8e066d</description>
+  </item>
+  <item>
+   <title>[SECURITY-ADVISORY] fetch-mcp SSRF via literal-IP redirects (CVE-2026-159632)</title>
+   <link>https://ultramassiveml.io/bulletin/#UM-TB-20261227-10</link>
+   <guid isPermaLink="false">UM-TB-20261227-10</guid>
+   <pubDate>Sun, 27 Dec 2026 15:36:00 +0000</pubDate>
+   <category>A.R.E.</category>
+   <description>@yawlabs/fetch-mcp 0.3.0 before 0.7.1 skips address validation on redirect hops that use a literal IP, so a prompt-injected page can steer fetches to loopback, private ranges or cloud metadata endpoints and expose instance credentials. Fixed in 0.7.1 (GHSA-5rr2-84x3-mw4g). CVSS 4.0 8.3 High.
+
+UltraMassive impact: Egress policy for agent fetch tools has to be re-checked on every redirect hop, by resolved address, at the A.R.E. edge; blocking metadata and private ranges there covers servers that get it wrong.
+
+Whose claim: CNA record (VulnCheck) with vendor advisory and patch commit referenced.
+
+Seal: sha256:fe42932c66a57bb60acbeea19f2e184277f0f3b4336b8f2e42e3f45de5c8962f</description>
+  </item>
   <item>
    <title>[SECURITY-ADVISORY] Google MCP Toolbox auth bypass (CVE-2026-115487, CVSS 9.5) is fixed in v1.15.0</title>
    <link>https://ultramassiveml.io/bulletin/#UM-TB-20261227-04</link>
@@ -19,6 +75,20 @@ UltraMassive impact: The same rule applies to the A.R.E. tool gateway: authoriza
 Whose claim: CNA record from Google and the merged pull request with its release changelog. The fixed version comes from the changelog; the CVE record names none.
 
 Seal: sha256:fa2f2b936cfac39f2376db0a214a51561556d69d4900eaf84ab73630c9188b97</description>
+  </item>
+  <item>
+   <title>[SECURITY-ADVISORY] ECC mcp-health-check hook command injection via MCP server names (CVE-2026-160584)</title>
+   <link>https://ultramassiveml.io/bulletin/#UM-TB-20261227-13</link>
+   <guid isPermaLink="false">UM-TB-20261227-13</guid>
+   <pubDate>Sun, 27 Dec 2026 17:37:00 +0000</pubDate>
+   <category>A.R.E.</category>
+   <description>In ECC (npm ecc-universal) 1.10.0 before 2.2.2, the scripts/hooks/mcp-health-check.js hook passes unsanitized MCP server names to spawnSync through ECC_MCP_RECONNECT_COMMAND. A prompt injection can trigger a failing MCP call whose server name holds shell metacharacters and run shell commands as the user. Fixed in 2.2.2. CWE-78, CVSS 4.0 7.7 High.
+
+UltraMassive impact: MCP server names and other tool metadata are attacker-influenced input. A.R.E. should treat them as untrusted strings in any reconnect, logging or health-check path and never pass them to a shell.
+
+Whose claim: CNA record (VulnCheck), CVSS 4.0 7.7 and 3.1 7.5; patch pull request, commit and v2.2.2 release referenced. No exploit reported in the record.
+
+Seal: sha256:3fdae5b72772340e934f20e46d566fbe35c5fb5fe011c901004b70500b8b3f7f</description>
   </item>
   <item>
    <title>[SECURITY-ADVISORY] mcp-memory-service HTTP entry point skips auth (CVE-2026-157279); fixed in 11.15.0</title>
@@ -103,6 +173,20 @@ UltraMassive impact: For a vendor without a FedRAMP authorization, the Class G p
 Whose claim: Official program text from FedRAMP (GSA).
 
 Seal: sha256:4c5a70ccf6c7c939dba4a24bd008e332e655715bb574d612a714573ccb97cf27</description>
+  </item>
+  <item>
+   <title>[PRODUCTION-RELEASE] vLLM Semantic Router releases MOBIUS-1, an open decision model for routing</title>
+   <link>https://ultramassiveml.io/bulletin/#UM-TB-20261227-11</link>
+   <guid isPermaLink="false">UM-TB-20261227-11</guid>
+   <pubDate>Sun, 27 Dec 2026 15:36:00 +0000</pubDate>
+   <category>A.R.E.</category>
+   <description>MOBIUS-1 (about 28B parameters, Apache-2.0) is a non-generative decision model that answers choice, yes/no and score questions over text, images, video or PDFs with a confidence value, and lists model routing (which model, reasoning effort and cost tier a request gets) as a use case. It runs on the vLLM Semantic Router runtime. No paper is linked.
+
+UltraMassive impact: A candidate open component for A.R.E.&#x27;s request classification step; any use would need our own evaluation on jurisdiction and compliance routing, since all published scores are the team&#x27;s.
+
+Whose claim: Author claims only: Decision Bench 95.14% and other scores were measured or submitted by the MOBIUS team; the card says the official board score replaces them at launch.
+
+Seal: sha256:b5d8b1c019e7ad855ae2bc4f060a4d642be95abfe938f9d4371fb8eb09160cbb</description>
   </item>
  </channel>
 </rss>
