@@ -1,0 +1,52 @@
+# Keeps the "Read the whole issue on one page" link in section 07 working.
+# After index.html changes on main (for example a new site upload with a new
+# issue), this rebuilds newsletter/<date>.html from section 07 and commits it.
+# Pages for earlier issues stay in newsletter/ as they were.
+# On pull requests that touch index.html it only checks that the page exists
+# and matches section 07.
+name: Issue page
+
+on:
+  push:
+    branches: [main]
+    paths: [index.html, tools/build_issue_page.py]
+  pull_request:
+    paths: [index.html, tools/build_issue_page.py, newsletter/**]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: issue-page-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -I tools/build_issue_page.py --check
+
+  build:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -I tools/build_issue_page.py
+      - name: Commit the issue page if it changed
+        run: |
+          git add newsletter
+          if git diff --cached --quiet; then
+            echo "Issue page already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Rebuild the one-page issue view from section 07"
+          git push
