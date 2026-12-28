@@ -1,0 +1,4 @@
+# Keep the assistant service code and its eval off the published site.
+exclude:
+  - assistant/server
+  - assistant/eval

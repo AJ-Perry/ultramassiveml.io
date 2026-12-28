@@ -1,0 +1,17 @@
+{
+  "name": "ultramassive-site-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Technical Solutions Specialist assistant for the UltraMassive sites, backed by the Claude API",
+  "type": "module",
+  "main": "server.mjs",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "eval": "node ../eval/run-eval.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0"
+  }
+}
