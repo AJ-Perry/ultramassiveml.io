@@ -2,7 +2,7 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import http from "node:http";
 import Anthropic from "@anthropic-ai/sdk";
-import { createHandler, REFUSAL_REPLY, CUT_SHORT_NOTE } from "../lib/handler.mjs";
+import { createHandler, REFUSAL_REPLY, CUT_SHORT_NOTE, houseStyle } from "../lib/handler.mjs";
 import { loadConfig } from "../lib/config.mjs";
 import { loadPromptText, buildSystem } from "../lib/prompt.mjs";
 import { RateLimiter } from "../lib/ratelimit.mjs";
@@ -184,4 +184,11 @@ test("facts sheet carries the honesty labels the prompt depends on", () => {
   for (const s of ["DoD", "Department of Veterans", "VA contract", "pilot customer"]) assert.ok(!facts.includes(s), s);
   assert.equal(buildSystem(loadPromptText()).length, 2);
   assert.doesNotThrow(() => validateMessages([{ role: "user", content: "ok" }]));
+});
+
+test("replies follow the house style: no em or en dashes", () => {
+  assert.equal(houseStyle("AperX \u2014 the ledger"), "AperX, the ledger");
+  assert.equal(houseStyle("possibility\u2013necessity"), "possibility-necessity");
+  const { prompt, facts } = loadPromptText();
+  assert.ok(!/[\u2013\u2014]/.test(prompt + facts));
 });

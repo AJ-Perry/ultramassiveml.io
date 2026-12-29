@@ -9,6 +9,11 @@ export const REFUSAL_REPLY =
   "I can't help with that one. I can answer questions about UltraMassive, AperX and A.R.E. v5.1, " +
   "or build a Deployment Profile for your stack.";
 
+// House style for UltraMassive copy: no em dashes or en dashes.
+export function houseStyle(text) {
+  return text.replace(/\s*\u2014\s*/g, ", ").replace(/\u2013/g, "-");
+}
+
 export const CUT_SHORT_NOTE = "\n\n(My reply was cut short. Ask me to continue.)";
 
 function clientKey(req) {
@@ -159,6 +164,7 @@ export function createHandler({ client, config, promptText, limiter, log = (o) =
         .join("")
         .trim();
 
+      reply = houseStyle(reply);
       if (response.stop_reason === "refusal") reply = REFUSAL_REPLY;
       else if (response.stop_reason === "max_tokens") reply = (reply || "") + CUT_SHORT_NOTE;
       if (!reply) reply = REFUSAL_REPLY;

@@ -1,6 +1,6 @@
 # UltraMassive public facts sheet
 
-Compiled 2026-12-28 from the public pages only: ultramassiveml.io (Control, DOC UM-CAP-001 REV 3.2),
+Compiled 2026-12-28, updated 2026-12-29, from the public pages only: ultramassiveml.io (Control, DOC UM-CAP-001 REV 3.2),
 ultramassive.ml (A.R.E. v5.1, DOC-ARE-001 REV 3.2), aperx.ultramassiveml.io (AperX APX-HL v5.1,
 DOC-APX-001 REV 3.1), the white paper APX-WP-001 REV 1.0, and the policy notices linked from each footer.
 Anything not written here is not published. Update this file whenever the sites change.
@@ -32,7 +32,7 @@ warranty attaches."
    not been validated against outcomes." Also hosts the weekly Technical Bulletin ("The Control Plane").
 2. A.R.E. v5.1, Autotelic Routing Engine and Sovereign Decision Layer (ultramassive.ml): "Sends each job only
    where it is allowed to run." Public description: binds conformal risk calibration (UM-CAL-2, a
-   possibility–necessity interval [N_bps, Π_bps] with a design coverage target of at least 1 − α − δ and a
+   possibility-necessity interval [N_bps, Π_bps] with a design coverage target of at least 1 − α − δ and a
    Rosenbaum Γ sensitivity setting), hard jurisdiction boundaries (Ωgeo ∈ {0, ∞}: a request that cannot be
    satisfied inside the required jurisdiction is held at ingress, never silently redirected), a permission
    gate (UM-GATE-1: a verdict can refuse a request but can never add a tool or destination), and a
@@ -51,7 +51,7 @@ warranty attaches."
    estimate, observe, collapse or suspend, commit, challenge, anchor, supersede). Nothing is deleted;
    a later refutation appends a "supersedes" relation; tombstones are append-only. White paper APX-WP-001
    ("the AperX Epistemic Hyperledger: optimistic verification for machine-learning provenance") describes
-   novelty as a U-statistic reported as a possibility–necessity band, a relational collapse rule (commit
+   novelty as a U-statistic reported as a possibility-necessity band, a relational collapse rule (commit
    on necessity, reject on possibility, otherwise suspend to a bonded human reviewer), weighted Byzantine
    agreement of at least two thirds of stake, and deterministic fixed-point off-chain recomputation with
    on-chain commitments and bonds. It labels its own maths in honesty tiers: Tier I running now, Tier II
@@ -60,6 +60,46 @@ warranty attaches."
 
 The three sites hand signed records to each other over "um-ecosystem-bus-v3" (window.postMessage between the
 three addresses, or a #um_edge= link), and each re-verifies what it receives.
+
+## Charter (on all three sites)
+
+- Mission line: UltraMassive "engineers deterministic, cryptographically verifiable systems for high-assurance
+  computing and AI operations."
+- Mandate: strict separation between probabilistic computation and deterministic enforcement; mathematical,
+  policy and cryptographic gates are evaluated deterministically and backed by verifiable records.
+- Operating invariants: minimal attack surface, zero unauthorized external requests, verifiable state
+  transitions, and an explicit distinction between verified capabilities and active engineering work.
+- Roles in the Charter: Control is the architecture reference, system specifications and The Control Plane
+  bulletin; A.R.E. is the runtime routing and policy enforcement layer; AperX is the verifiable ledger for
+  tamper-evident audit trails and consistency proofs.
+
+## Rogue Agent Containment (A.R.E. and AperX sites, specification UM-RAC-1)
+
+Each control is labelled by what exists today. "In page" means it runs in the browser on simulated inputs.
+"Prototype" means tested code that is not deployed. "Roadmap" means specified, not built. Keep these labels.
+
+1. A.R.E. capability tokens and human-approval gates: each agent call carries a short-lived capability token
+   scoped to one task, its tools, data classes and a budget; a child token can only narrow scope. State
+   changing, network egress and financial actions stop at a human approval gate that fails closed (missing
+   token, missing approval or any evaluation error means deny). In page: the dispatch gate holds calls with
+   APPROVAL_NOT_GIVEN or TOOL_NOT_IN_TASK (simulated). Prototype: signed delegation tokens with attenuation
+   and per-chain budgets, and an MCP gate that denies any server not pinned to an exact version. Roadmap:
+   production token and approval services.
+2. NOC and R.O.D. tripwires and kill switches: tripwires watch the tool call graph (calls per window, repeated
+   loop signatures, tools outside the task, divergence from the declared plan); a trip revokes the agent's
+   tokens and quarantines it, and quarantine never lifts on a timer. In page: monitor hold and a hiring
+   circuit breaker on simulated signals. Prototype: the breaker trips on the sixth identical call; quarantine
+   reaches the first denied call in 0.35 ms at p99 (prototype measurement, not production). Roadmap: the
+   R.O.D. anomaly detection agent; no R.O.D. code exists yet.
+3. AperX audit trail: every decision, permission escalation, approval, revocation and incident disclosure
+   becomes a signed, hash-chained AperX entry, so an auditor can replay the trail. Prototype: evidence
+   envelopes and deterministic replay with fidelity 1.0 over 20,000 events. Roadmap: regulator exports,
+   external checkpoint witnesses and incident disclosure entries.
+4. UM-PSYCHE-1 drift invariants and WSP: a breach of the drift bound can only make gates stricter. Surgical
+   Weight-Space Programming (WSP) is planned; no WSP code exists yet. Roadmap: the formal drift invariants,
+   anti-sycophancy checks and all of WSP.
+
+The specification UM-RAC-1 and its policy schema (JSON) are linked from that section.
 
 ## Standards and building blocks named on the sites
 
@@ -73,7 +113,7 @@ three addresses, or a #um_edge= link), and each re-verifies what it receives.
   FIPS-validated module" and is not hardened against timing attacks.
 - Workload identity and delegation: SPIFFE SVIDs and capability-attenuating UCAN delegation (a child can only
   do less than its parent: scope, TTL, spend, jurisdiction).
-- Demonstrations that run for real in the browser: a Schnorr zero-knowledge proof (Fiat–Shamir), 2-of-3 Shamir
+- Demonstrations that run for real in the browser: a Schnorr zero-knowledge proof (Fiat-Shamir), 2-of-3 Shamir
   secret sharing over GF(256), AES-GCM-256 opt-in vault, WebGPU SHA-256 Merkle benchmark, PDF 1.4 export.
 - Named but metadata only (no verification happens in the published build): x402 per-call metering and USDC
   settlement receipts, zkTLS notary proofs, C2PA manifest checks, STARK-FHE / TFHE blind compute (the AperX
@@ -132,5 +172,5 @@ three addresses, or a #um_edge= link), and each re-verifies what it receives.
 Pricing and contract terms; SLAs, uptime or latency guarantees; a hosted public API, endpoints or API keys;
 customer, pilot or government contract names; production regions, cloud providers or hardware partners;
 throughput or token-volume limits; SOC 2 or other audit reports; data retention terms for a deployed product;
-roadmap dates; installable SDK packages (the SDK snippets on the sites are reference integration examples
+roadmap dates (roadmap items above have no published dates); installable SDK packages (the SDK snippets on the sites are reference integration examples
 labelled metadata only, not published packages); benchmarks beyond the reference targets above.

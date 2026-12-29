@@ -40,31 +40,34 @@ Note: all three repositories are public, so this prompt and facts sheet are read
 by design (they hold only public information), but if you want the prompt private, move `server/` to a
 private repository and deploy from there. `_config.yml` keeps `server/` and `eval/` off the published site.
 
-## Deploy (Google Cloud Run, same project as the old ETHEL backend is fine)
+## Deploy (Google Cloud Run)
 
-You need a Claude API key from the Claude Console (platform.claude.com). Type it only into the `gcloud`
-prompt below, never into a chat, a file or the repo.
+You need a Google Cloud project with billing and a Claude API key from the Claude Console
+(platform.claude.com). The script asks for the key with typing hidden and stores it in Secret Manager. Never
+put it in a chat, a file or the repo.
+
+1. Open Google Cloud Shell (shell.cloud.google.com), signed in to the account that owns the project.
+2. Run:
 
 ```bash
-cd assistant/server
-npm ci && npm test
-
-# 1. Secrets (each command reads the value from your terminal)
-read -rsp 'Claude API key: ' K; echo; printf '%s' "$K" | gcloud secrets create um-assistant-anthropic-key --data-file=-; unset K
-openssl rand -base64 32 | tr -d '\n' | gcloud secrets create um-assistant-session --data-file=-
-
-# 2. Service (its service account needs roles/secretmanager.secretAccessor on both secrets)
-gcloud run deploy um-assistant --source . --region us-central1 --allow-unauthenticated \
-  --max-instances 3 --memory 512Mi --timeout 120 \
-  --set-secrets ANTHROPIC_API_KEY=um-assistant-anthropic-key:latest,SESSION_SECRET=um-assistant-session:latest
-
-# 3. Custom domain the page expects: assistant-api.ultramassiveml.io
-gcloud beta run domain-mappings create --service um-assistant --domain assistant-api.ultramassiveml.io --region us-central1
-# then add the CNAME record it prints at your DNS provider
+git clone https://github.com/AJ-Perry/ultramassiveml.io.git
+cd ultramassiveml.io/assistant/server
+gcloud config set project YOUR_PROJECT_ID
+./deploy.sh
 ```
 
-If you use a different address, change it in both places in `index.html`: the `connect-src` entry of the
-Content Security Policy and the `um-assistant-endpoint` meta tag.
+The script turns on the needed APIs, stores the key and a signing secret, deploys the service, checks
+`/healthz`, asks one live question and offers to run the 16-question check. It ends by printing the service
+address (`https://um-assistant-....run.app`). Running it again redeploys and keeps the stored secrets.
+
+Then point the page at that address: in `index.html`, set the `connect-src` entry of the Content Security
+Policy and the `um-assistant-endpoint` meta tag to it (both must match). A custom domain such as
+`assistant-api.ultramassiveml.io` is optional: map it with
+`gcloud beta run domain-mappings create --service um-assistant --domain assistant-api.ultramassiveml.io --region us-central1`,
+add the DNS record it prints, and use that address in both places instead.
+
+If your organization blocks public Cloud Run services, the `--allow-unauthenticated` step fails; an
+organization admin has to allow it for this service.
 
 Settings (environment variables, all optional):
 
