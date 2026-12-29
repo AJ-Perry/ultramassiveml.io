@@ -260,6 +260,32 @@ footer{padding:36px 0 0;background:#fff;border-top:1px solid var(--um-line)}.foo
 
 .chr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--um-ink);background:#fff}.chr-a{min-width:0;padding:18px 22px 20px}.chr-a+.chr-a{border-left:1px solid var(--um-line)}.chr-a h3{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--um-ink);font:700 17px/1.3 var(--um-serif);color:var(--um-ink);letter-spacing:0}.chr-a h3 i{font:500 11.5px/1 var(--um-mono);font-style:normal;color:var(--um-cobalt)}.chr-a p{margin:0;max-width:68ch;font:400 15px/1.6 var(--um-sans);color:var(--um-prose)}.chr-dl{display:grid;gap:12px;margin:0}.chr-dl dt{font:600 14px/1.4 var(--um-sans);color:var(--um-ink)}.chr-dl dt span{font:500 12px/1.4 var(--um-mono);color:var(--um-cobalt)}.chr-dl dt em{margin-left:8px;font:500 11px/1.4 var(--um-mono);font-style:normal;color:var(--um-prose)}.chr-dl dd{margin:2px 0 0;font:400 14.5px/1.55 var(--um-sans);color:var(--um-prose)}.chr-n{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:14px 0 0;font:400 13.5px/1.55 var(--um-sans);color:var(--um-prose)}
 @media(max-width:899px){.chr{grid-template-columns:minmax(0,1fr)}.chr-a+.chr-a{border-left:0;border-top:1px solid var(--um-line)}}
+
+.rp{border:1px solid var(--um-ink);background:#fff;color:var(--um-prose);min-width:0;scroll-margin-top:calc(var(--hdrH,54px) + 16px)}
+.rp-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 36px;padding:20px 24px 18px;border-bottom:1px solid var(--um-line)}.rp-head>div{flex:1 1 420px;min-width:0;max-width:74ch}
+.rp-head h3{margin:0;padding:0;border:0;background:none;display:block;font:700 26px/1.2 var(--um-serif);letter-spacing:-.015em;color:var(--um-ink);text-wrap:balance}.rp-head p{margin-top:8px;font-size:15px;line-height:1.6}
+.rp code{font:500 .92em var(--um-mono);color:var(--um-ink)}
+.rp-status{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:5px 0 0;padding:0}.rp-status li{padding:2px 8px;border:1px solid currentColor;font:600 11.5px/1.6 var(--um-sans);color:var(--um-prose);white-space:nowrap}.rp-status li:first-child{color:var(--um-amber)}
+.rp h4{margin:0 0 8px;font:700 16px/1.35 var(--um-serif);color:var(--um-ink)}
+.rp pre{margin:0;padding:12px 14px;max-height:none;overflow-x:auto;white-space:pre;overflow-wrap:normal;border:1px solid var(--um-line);background:var(--um-draft);font:400 12.5px/1.65 var(--um-mono);color:var(--um-ink)}
+#rpInstall{white-space:pre-wrap;overflow-wrap:anywhere}
+.rp pre.rp-out{border-top:0;border-left:3px solid var(--um-cobalt);background:#fff}
+.rp-foot{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 32px;padding:20px 24px 22px;border-top:1px solid var(--um-line)}.rp-foot>*{min-width:0}
+.rp-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}.rp-act .btn{min-height:40px}
+.rp-spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-self:start;margin:0;border:1px solid var(--um-ink)}.rp-spec div{padding:8px 12px 9px;min-width:0;border-bottom:1px solid var(--um-line)}.rp-spec div:nth-child(odd){border-right:1px solid var(--um-line)}.rp-spec div:nth-last-child(-n+2){border-bottom:0}.rp-spec dt{font:600 11.5px/1.5 var(--um-sans);color:var(--um-prose)}.rp-spec dd{margin:0;font:500 13.5px/1.5 var(--um-mono);color:var(--um-ink)}
+.rp-note{padding:0 24px 20px;max-width:100ch;font-size:13.5px;line-height:1.6}
+.rp{margin-top:32px}
+.rp-asm{padding:30px 32px 32px;background:linear-gradient(160deg,var(--um-plate-a),var(--um-plate-b));box-shadow:inset 0 0 0 1px #071A36,inset 0 0 0 6px var(--um-plate-a),inset 0 0 0 7px var(--um-plate-line);color:#DCE8F8}
+.rp-asm h4{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:0;font:600 21px/1.3 var(--um-mono);color:#fff}.rp-asm h4 span{font:500 13.5px/1.5 var(--um-sans);color:#DCE8F8}
+.rp-asm b,.rp-asm code{color:#fff}.rp-core{border:1px solid #fff}.rp-core>h4{padding:12px 18px;border-bottom:1px solid #fff}
+.rp-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:0;list-style:none}.rp-steps li{padding:14px 18px 18px;border-left:1px solid var(--um-plate-line);font-size:14.5px;line-height:1.55}.rp-steps li:first-child{border-left:0}.rp-steps b{display:block;margin-bottom:3px;font:600 18px/1.35 var(--um-serif)}
+.rp-pq{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 1px}.rp-pq>div{position:relative;margin-top:34px;padding:14px 18px 16px;border:1px dashed var(--um-sky);border-width:1px 0;font-size:14.5px;line-height:1.55}.rp-pq>.rp-pq-n{grid-column:span 2;border-left-width:1px}.rp-pq>div:last-child{border-right-width:1px}.rp-pq-n p{margin-top:6px;max-width:46ch}
+.rp-pq .rp-j::before{content:"";position:absolute;left:28px;bottom:100%;height:34px;border-left:1px dashed var(--um-sky)}.rp-pq .rp-j::after{content:"";position:absolute;left:24px;bottom:calc(100% + 30px);width:9px;height:9px;background:var(--um-sky)}
+.rp-j dt{font:500 13px/1.5 var(--um-sans);color:var(--um-sky)}.rp-j dd{margin:0}.rp-j dd+dt{margin-top:9px}.rp-j dd b{display:block;font:600 14px/1.5 var(--um-mono)}
+.rp-more{margin-top:12px;font-size:14px;line-height:1.6}
+@media(max-width:1040px){.rp-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.rp-steps li:nth-child(odd){border-left:0}.rp-steps li:nth-child(n+3){border-top:1px solid var(--um-plate-line)}.rp-pq{grid-template-columns:repeat(2,minmax(0,1fr))}.rp-pq>.rp-j{margin-top:0;border-top:0}.rp-pq>.rp-j:nth-child(2){border-left-width:1px}.rp-pq>.rp-pq-n{border-right-width:1px}.rp-pq .rp-j::before,.rp-pq .rp-j::after{display:none}.rp-pq .rp-pq-n::before{content:"";position:absolute;left:28px;bottom:100%;height:34px;border-left:1px dashed var(--um-sky)}}
+@media(max-width:560px){.rp-asm{padding:20px 16px}.rp-steps,.rp-pq{grid-template-columns:minmax(0,1fr)}.rp-steps li,.rp-steps li:first-child{border-left:0;border-top:1px solid var(--um-plate-line)}.rp-steps li:first-child{border-top:0}.rp-pq>.rp-pq-n{grid-column:auto}.rp-pq>.rp-j{border-left-width:1px;border-right-width:1px}}
+@media(max-width:760px){.rp-head,.rp-foot{padding-left:16px;padding-right:16px}.rp-note{padding-left:16px;padding-right:16px}.rp-foot{grid-template-columns:minmax(0,1fr)}.rp-head>div{flex-basis:100%}.rp-status{margin-top:0}.rp-act .btn{flex:1 1 auto}}
 </style>
 </head>
 <body>
@@ -299,6 +325,7 @@ footer{padding:36px 0 0;background:#fff;border-top:1px solid var(--um-line)}.foo
 <a href="#ledger">Session ledger</a>
 <a href="#labHI">Labs HI to HIV</a>
 <a href="#alifeLab">Adaptive layer</a>
+<a href="#rPackages">R packages</a>
 <a href="#idTests">Self-tests</a>
 <a href="#" data-nda-open>Two-way NDA</a>
 <a href="#" data-bench-open>Benchmark methodology</a>
@@ -1136,6 +1163,23 @@ footer{padding:36px 0 0;background:#fff;border-top:1px solid var(--um-line)}.foo
 <div class="fig-cap">Every snippet targets the same <b>um-ecosystem-bus-v3</b> contract: calibrate, meter, emit, verify. Psyche states are integers before serialization, so payload hashes are bit-identical across runtimes.</div>
 </div>
 </div>
+<div class="rp" id="rPackages">
+<div class="rp-head"><div><h3>R packages for routing and receipts</h3><p><code>aperx</code> evaluates routing among model tiers and records each decision in a signed ledger. <code>aperxpq</code> is an optional companion that adds post-quantum cryptography.</p></div><ul class="rp-status" aria-label="Release status"><li>Pre-release</li><li>Not on CRAN</li><li>Not independently audited</li></ul></div>
+<div class="rp-asm">
+<div class="rp-core"><h4>aperx <span>the core package, written in R</span></h4>
+<ol class="rp-steps"><li><b>Route</b>Possibility and necessity indices select a tier.</li><li><b>Hold</b>A request with no permitted tier is held.</li><li><b>Record</b>Each decision joins a signed ledger with RFC 6962 inclusion and consistency proofs.</li><li><b>Carry</b>Signed checkpoints, portable receipts and encrypted snapshots leave the session.</li></ol></div>
+<div class="rp-pq"><div class="rp-pq-n"><h4>aperxpq <span>optional, written in Rust</span></h4><p>Attaches where <code>aperx</code> signs and encrypts. Also provides a one-time signature and Shamir secret sharing.</p></div>
+<div class="rp-j rp-j1"><dl><dt>Signs claims</dt><dd><b>ML-DSA-65</b>FIPS 204</dd></dl></div>
+<div class="rp-j"><dl><dt>Signs checkpoints</dt><dd><b>SLH-DSA-SHA2-128s</b>FIPS 205</dd><dt>Seals snapshots</dt><dd><b>X-Wing</b>X25519 plus ML-KEM-768</dd></dl></div></div>
+</div>
+<div class="rp-foot">
+<div><h4>Install from GitHub</h4>
+<pre id="rpInstall" tabindex="0" role="group" aria-label="Install command">remotes::install_github("UltraMassive-ML/aperx-r", subdir = "aperx")</pre>
+<div class="rp-act"><a class="btn btn-pri" href="https://github.com/UltraMassive-ML/aperx-r" target="_blank" rel="noopener noreferrer">View source on GitHub</a><button class="btn" id="rpCopy" type="button">Copy command</button></div><p class="rp-more">Worked examples: <a href="https://ultramassive.ml/#r-package" data-rp-hash="r-package" target="_blank" rel="noopener">a routing call on A.R.E.</a> and <a href="https://aperx.ultramassiveml.io/#r-receipts" data-rp-hash="r-receipts" target="_blank" rel="noopener">an offline receipt check on AperX</a>.</p></div>
+<dl class="rp-spec"><div><dt>Version</dt><dd>0.1.0</dd></div><div><dt>License</dt><dd>MIT</dd></div><div><dt>R</dt><dd>4.3 or later</dd></div><div><dt>Rust, for aperxpq</dt><dd>1.89 or later</dd></div></dl>
+</div>
+<p class="rp-note">Research software. The names above refer to the published algorithms. Neither package is a FIPS 140 validated module, and neither is the engine behind this site.</p>
+</div>
 </div>
 </section>
 
@@ -1509,5 +1553,7 @@ Subject: `+o.subject+`\r
 `+p(o)),t("carState").textContent="Copied. It is not sent yet."}catch{t("carState").textContent='The browser did not allow copying. Use "Open the email" instead.'}}),t("carClear").addEventListener("click",()=>{m.reset(),document.querySelectorAll("input[name=carField]").forEach(e=>{e.checked=!1}),h(),r(null,""),t("carMail").href="mailto:"+u,t("carName").focus()})})();</script>
 <script>(()=>{const t=n=>{document.getElementById("nlState").textContent=n},e=document.getElementById("nlCopy");document.querySelector(".nl-s[data-act]")?.setAttribute("open",""),document.getElementById("nlMail").addEventListener("click",()=>t("Nothing is sent until you press Send. If no mail app opened, copy the text instead.")),e.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(e.dataset.text),t("Copied. Paste it into a new email and send it.")}catch{t("The browser did not allow copying. Write to "+e.dataset.text.split(`
 `)[0].slice(4)+" instead.")}})})();</script>
+<script>(()=>{const b=document.getElementById("rpCopy"),p=document.getElementById("rpInstall"),say=m=>{b.textContent=m,setTimeout(()=>{b.textContent="Copy command"},2400)},pick=()=>{const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges(),s.addRange(r);let ok=!1;try{ok=document.execCommand("copy")}catch{}say(ok?"Copied":"Selected, copy it now")};b.setAttribute("aria-live","polite"),b.addEventListener("click",()=>{navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(p.textContent).then(()=>say("Copied"),pick):pick()})})();</script>
+<script>document.querySelectorAll("a[data-rp-hash]").forEach(a=>{const f=()=>{a.hash=a.dataset.rpHash};f(),addEventListener("load",f),a.addEventListener("click",e=>{f(),e.stopPropagation()})});</script>
 </body>
 </html>
