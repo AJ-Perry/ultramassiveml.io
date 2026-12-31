@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- This page talks to one address only: the assistant service named below. The rest of the
+     UltraMassive pages keep their zero-external-request policy. Keep connect-src and the
+     endpoint meta tag on the same origin. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://assistant-api.ultramassiveml.io; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="um-assistant-endpoint" content="https://assistant-api.ultramassiveml.io/api/chat">
+<meta name="description" content="Ask the UltraMassive Technical Solutions Specialist about AperX, A.R.E. v5.1 and regulated AI provenance, or build a Deployment Profile.">
+<title>Technical Solutions Specialist · UltraMassive</title>
+<link rel="stylesheet" href="assistant.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://ultramassiveml.io/">UltraMassive</a>
+    <nav aria-label="UltraMassive sites">
+      <a href="https://ultramassiveml.io/">Control</a>
+      <a href="https://aperx.ultramassiveml.io/">AperX</a>
+      <a href="https://ultramassive.ml/">A.R.E.</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="eyebrow">Technical Solutions Specialist</p>
+  <h1>Ask about AperX, A.R.E. v5.1 and regulated AI provenance.</h1>
+
+  <section class="chat" aria-label="Conversation">
+    <div class="chat-head">
+      <span class="dot" aria-hidden="true"></span>
+      <span class="nm">UltraMassive assistant</span>
+      <button id="reset" class="linkish" type="button">New conversation</button>
+    </div>
+    <div id="log" class="log" role="log" aria-live="polite"></div>
+    <div id="examples" class="examples" aria-label="Example questions"></div>
+    <form id="form" class="composer" autocomplete="off">
+      <label class="sr" for="input">Your message</label>
+      <textarea id="input" rows="2" maxlength="2000" placeholder="Ask a technical question, or say &quot;build a Deployment Profile&quot;"></textarea>
+      <button id="send" type="submit">Send</button>
+    </form>
+  </section>
+
+  <p class="note">This assistant is an AI model (Claude, made by Anthropic). It answers only from what the UltraMassive sites publish and can be wrong, so check anything material with the team. Your messages go to UltraMassive's assistant service and to Anthropic to generate replies; nothing is stored in your browser. Please don't share credentials, keys, personal data or proprietary material here.</p>
+  <p class="note">For a technical review, email <a href="mailto:contact@ultramassiveml.io">contact@ultramassiveml.io</a>. For NDA topics, use "Execute 2-way NDA" on any UltraMassive site or email <a href="mailto:info@ultramassiveml.io">info@ultramassiveml.io</a>.</p>
+</main>
+
+<footer class="wrap foot">© 2026 UltraMassive Advanced Scientific Research Corp · Detroit, Michigan</footer>
+<script src="assistant.js"></script>
+</body>
+</html>
