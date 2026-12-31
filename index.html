@@ -278,6 +278,18 @@ footer{padding:36px 0 0;background:#fff;border-top:1px solid var(--um-line)}.foo
 .dtr-n{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:14px 0 0;font:400 13.5px/1.55 var(--um-sans);color:var(--um-prose)}
 @media(max-width:899px){.chr{grid-template-columns:minmax(0,1fr)}.dtr{grid-template-columns:minmax(0,1fr)}.dtr-a:nth-child(odd){border-right:0}.dtr-a:nth-last-child(2){border-bottom:1px solid var(--um-line)}.chr-a+.chr-a{border-left:0;border-top:1px solid var(--um-line)}}
 </style>
+<style>
+.ivid{max-width:1120px;margin:36px auto 8px;padding:0}
+.ivid-frame{border:1px solid var(--um-ink);background:#050B18;aspect-ratio:16/9;overflow:hidden}
+.ivid-frame video{display:block;width:100%;height:100%;background:#050B18}
+.ivid figcaption{padding:12px 2px 0}
+.ivid figcaption>b{display:block;font:700 17px/1.3 var(--um-serif);color:var(--um-ink)}
+.ivid figcaption>span{display:block;max-width:76ch;font:400 14.5px/1.55 var(--um-sans);color:var(--um-prose)}
+.ivid details{margin-top:8px;max-width:76ch;font:400 14px/1.6 var(--um-sans);color:var(--um-prose)}
+.ivid summary{cursor:pointer;font:600 12.5px/1.4 var(--um-mono);color:var(--um-cobalt);letter-spacing:.03em}
+.ivid summary:focus-visible{outline:2px solid var(--um-cobalt);outline-offset:2px}
+.ivid details p{margin:6px 0 0}
+</style>
 </head>
 <body>
 <div class="fam" role="navigation" aria-label="UltraMassive sites"><span class="fam-m"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
@@ -376,6 +388,11 @@ footer{padding:36px 0 0;background:#fff;border-top:1px solid var(--um-line)}.foo
 </aside>
 </div>
 <div class="doc-foot"><b>Provenance</b><span class="prov live">CLIENT-CRYPTO LIVE</span><span>computed in this browser</span><span class="prov sim">SIMULATED SANDBOX</span><span>made-up demonstration data</span><span class="prov bench" data-bench-open>VERIFIED BENCHMARK</span><span>reference specification target</span><span class="prov meta">METADATA ONLY</span><span>a label, not a check</span></div>
+<figure class="ivid" id="intro-film" aria-labelledby="ividTitle">
+<div class="ivid-frame"><video controls preload="none" playsinline poster="media/control-intro-poster.jpg" aria-label="UltraMassive Control, in brief, narrated intro film"><source src="media/control-intro.mp4" type="video/mp4"></video></div>
+<figcaption><b id="ividTitle">UltraMassive Control, in brief</b><span>How nine integers become one signed verdict, and how Control governs the UltraMassive Ecosystem. About 80 seconds. The narration is an AI voice, and the captions are part of the picture.</span>
+<details><summary>Transcript</summary><p>Most AI systems trade auditability for speed. UltraMassive builds for the opposite. The UltraMassive Ecosystem has three sites. A.R.E. routes, AperX records, and Control governs. UM-PSYCHE-1 takes nine integers and returns one signed verdict. Any runtime that repeats the arithmetic gets the same SHA-256 digest. Six gates run in a fixed order, and the first one that fires decides. The verdict then governs routing, quarantine, escalation and hold, on every surface. The Unified Hypergraph shows four classes of hyperedge sharing one hub, with the live verdict at its center. Every handoff between the sites is canonicalized, hashed, and sealed with a classical and a post-quantum signature. The receiving site checks the hash, both signatures and the inclusion proof before anything commits. It all runs in your browser, with no external requests, and 32 self-tests you can run yourself. Control also publishes The Control Plane, a weekly technical bulletin, and the documentation and training program for the ecosystem. UltraMassive Control. Deterministic AI, or it doesn't ship.</p></details></figcaption>
+</figure>
 </div>
 </section>
 
